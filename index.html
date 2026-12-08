@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tangerine Library — Read &amp; Listen to Classic Books Free</title>
+  <meta name="description" content="Read classic books online free and listen to free audiobooks of the great classics: Austen, Dickens, Tolstoy, Kafka and more, in a cosy, candlelit library." />
+  <meta name="keywords" content="classic books, read classic books online free, free audiobooks, public domain books, classic literature, free ebooks, LibriVox audiobooks, Project Gutenberg, online library" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="__SITE__/" />
+  <meta name="theme-color" content="#2b1a12" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tangerine Library" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="__SITE__/" />
+  <meta property="og:title" content="Tangerine Library — Read &amp; Listen to Classic Books Free" />
+  <meta property="og:description" content="Read classic books online free and listen to free audiobooks of the great classics: Austen, Dickens, Tolstoy, Kafka and more, in a cosy, candlelit library." />
+  <meta property="og:image" content="__SITE__/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tangerine Library: Fragonard's The Reader beside the words Read &amp; listen to the classics, free" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tangerine Library — Read &amp; Listen to Classic Books Free" />
+  <meta name="twitter:description" content="Read classic books online free and listen to free audiobooks of the great classics: Austen, Dickens, Tolstoy, Kafka and more, in a cosy, candlelit library." />
+  <meta name="twitter:image" content="__SITE__/og-image.jpg" />
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"__SITE__/#website","url":"__SITE__/","name":"Tangerine Library","description":"Read classic books online free and listen to free audiobooks of the great classics: Austen, Dickens, Tolstoy, Kafka and more, in a cosy, candlelit library.","inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"__SITE__/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"__SITE__/#org","name":"Tangerine Library","url":"__SITE__/","logo":"__SITE__/icon-512.png"}]}</script>
+  <!-- Book data and covers: open the connections early (covers redirect to archive.org). -->
+  <link rel="preconnect" href="https://openlibrary.org" crossorigin />
+  <link rel="preconnect" href="https://covers.openlibrary.org" />
+  <link rel="dns-prefetch" href="https://archive.org" />
+  <link rel="preload" as="image" href="/fragonard-reader-480.webp" imagesrcset="/fragonard-reader-480.webp 480w, /fragonard-reader-600.webp 600w, /fragonard-reader-840.webp 840w" imagesizes="(max-width: 820px) 280px, 420px" fetchpriority="high" />
+  <script>
+    // Before first paint: theme (no flash of daylight for dark-mode users) and current view
+    // (CSS uses it to show the hero on home only and hide the masthead while reading).
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    // Old #/book/… links (pre path-routing) land on their real path.
+    if (location.hash.indexOf('#/') === 0) history.replaceState(null, '', location.hash.slice(1) || '/')
+    document.documentElement.dataset.view = location.pathname.split('/')[1] || 'home'
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="tl-peel" cx="38%" cy="38%" r="70%"><stop offset="0" stop-color="#ffc56f"/><stop offset=".5" stop-color="#f28c28"/><stop offset="1" stop-color="#b4480f"/></radialGradient></defs></svg>
+  <!-- First-render splash: covers the page until React boots (boot.jsx), with a CSS failsafe. -->
+  <div class="splash" aria-hidden="true">
+    <div class="loader-mark"><svg viewBox="0 0 64 64" width="72" height="72" focusable="false"><circle cx="32" cy="37" r="24" fill="url(#tl-peel)"/><ellipse cx="24" cy="28" rx="6.5" ry="3.6" fill="#fff" opacity=".35" transform="rotate(-35 24 28)"/><circle cx="32" cy="14.5" r="2.2" fill="#8a3a0c"/><g class="logo-leaf"><path d="M32 14c0-4 1.2-7 3.4-9.5" stroke="#5a3a26" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M34.5 10.5c6.5-7.5 17-7.5 21-3.2-5.6 6.6-15 7.3-21 3.2z" fill="#4f7a2b"/></g></svg></div>
+    <p>Tangerine <em>Library</em></p>
+  </div>
+  <!-- Masthead, hero and footer are static HTML (not React) so they paint before any JS loads. -->
+  <header class="masthead">
+    <a href="/" class="brand" aria-label="Tangerine Library, home"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><circle cx="32" cy="37" r="24" fill="url(#tl-peel)"/><ellipse cx="24" cy="28" rx="6.5" ry="3.6" fill="#fff" opacity=".35" transform="rotate(-35 24 28)"/><circle cx="32" cy="14.5" r="2.2" fill="#8a3a0c"/><path d="M32 14c0-4 1.2-7 3.4-9.5" stroke="#5a3a26" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M34.5 10.5c6.5-7.5 17-7.5 21-3.2-5.6 6.6-15 7.3-21 3.2z" fill="#4f7a2b"/><path d="M35 10.4c6-3 12.5-4 19.5-3" stroke="#2f5216" stroke-width="1.1" fill="none"/></svg><span>Tangerine <em>Library</em></span></a>
+    <div class="stave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <nav class="nav" aria-label="Main">
+      <a href="/library">My Library</a>
+      <button class="theme" type="button" aria-label="Switch to candlelight (dark) mode"><span aria-hidden="true">☾</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="Welcome">
+      <div class="hero-text">
+        <p class="eyebrow">Est. MDCCLXXV · A salon for readers &amp; listeners</p>
+        <h1>Pull up a chair, <em>read &amp; listen to the classics — free.</em></h1>
+        <!-- One quote per painting; all share a grid cell so the tallest sets the height (no layout shift). -->
+        <div class="quotes">
+          <figure class="quote on"><blockquote>“I declare after all there is no enjoyment like reading!”</blockquote><figcaption>Jane Austen, <cite>Pride and Prejudice</cite></figcaption></figure>
+          <figure class="quote" aria-hidden="true"><blockquote>“The unexamined life is not worth living.”</blockquote><figcaption>Socrates, in Plato’s <cite>Apology</cite></figcaption></figure>
+          <figure class="quote" aria-hidden="true"><blockquote>“Sapere aude! Have courage to use your own understanding!”</blockquote><figcaption>Immanuel Kant, <cite>What Is Enlightenment?</cite></figcaption></figure>
+          <figure class="quote" aria-hidden="true"><blockquote>“We are such stuff as dreams are made on, and our little life is rounded with a sleep.”</blockquote><figcaption>William Shakespeare, <cite>The Tempest</cite></figcaption></figure>
+          <figure class="quote" aria-hidden="true"><blockquote>“‘Hope’ is the thing with feathers that perches in the soul.”</blockquote><figcaption>Emily Dickinson</figcaption></figure>
+        </div>
+        <div class="hero-cta">
+          <button class="btn" type="button" onclick="document.getElementById('collection').scrollIntoView({ behavior: 'smooth' })">Browse the collection</button>
+          <a class="btn ghost" href="/library">My Library</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="slides">
+          <!-- First painting loads eagerly (LCP); the rest get their src after page load (see script below). -->
+          <img class="on" src="/fragonard-reader-480.webp" srcset="/fragonard-reader-480.webp 480w, /fragonard-reader-600.webp 600w, /fragonard-reader-840.webp 840w" sizes="(max-width: 820px) 280px, 420px" width="480" height="604" fetchpriority="high" alt="Jean-Honoré Fragonard, The Reader: a young woman in a yellow dress reading a small book" data-caption="Fragonard, <em>The Reader</em>, c. 1770" />
+          <img data-srcset="/paintings/chardin-philosopher-600.webp 600w, /paintings/chardin-philosopher-840.webp 840w" sizes="(max-width: 820px) 280px, 420px" width="480" height="604" alt="Jean-Siméon Chardin, The Philosopher Reading: a man in a fur hat bent over a large book" aria-hidden="true" data-caption="Chardin, <em>The Philosopher Reading</em>, 1734" />
+          <img data-srcset="/paintings/chardin-schoolmistress-600.webp 600w, /paintings/chardin-schoolmistress-840.webp 840w" sizes="(max-width: 820px) 280px, 420px" width="480" height="604" alt="Jean-Siméon Chardin, The Young Schoolmistress: a young woman pointing at a page to teach a small child" aria-hidden="true" data-caption="Chardin, <em>The Young Schoolmistress</em>, c. 1736" />
+          <img data-srcset="/paintings/boucher-pompadour-600.webp 600w, /paintings/boucher-pompadour-840.webp 840w" sizes="(max-width: 820px) 280px, 420px" width="480" height="604" style="object-position: 58% 50%" alt="François Boucher, Madame de Pompadour: a woman in a blue silk gown reclining with an open book in her hand" aria-hidden="true" data-caption="Boucher, <em>Madame de Pompadour</em>, c. 1758" />
+          <img data-srcset="/paintings/greuze-book-600.webp 600w, /paintings/greuze-book-840.webp 840w" sizes="(max-width: 820px) 280px, 420px" width="480" height="604" alt="Jean-Baptiste Greuze, Girl with a Book: a young woman holding an open book" aria-hidden="true" data-caption="Greuze, <em>Girl with a Book</em>" />
+        </div>
+        <figcaption>Fragonard, <em>The Reader</em>, c. 1770</figcaption>
+        <div class="gallery-controls">
+          <button type="button" class="hero-pause" aria-label="Pause the paintings">❚❚</button>
+          <span class="dots"></span>
+        </div>
+      </figure>
+    </section>
+    <div id="root"></div>
+    <noscript><p class="note">Tangerine Library needs JavaScript to open its books. The catalogue below still works.</p></noscript>
+    <!-- Static card catalogue: crawlable text and links for every search engine; the list is filled at build (vite.config.js). -->
+    <section class="catalogue wrap" aria-labelledby="catalogue-title">
+      <h2 id="catalogue-title">A free library of classic books &amp; audiobooks</h2>
+      <div class="catalogue-about">
+        <p>Tangerine Library is a cosy online library for reading classic literature free. Open thousands of public domain books (novels, poetry, philosophy, drama and history) in a calm, paginated reader with chapters, three papers and bookmarks that remember your page.</p>
+        <p>Prefer to listen? Most classics come with a free audiobook, read by LibriVox volunteers and played on our gramophone with a sleep timer, speeds and resume. Find a book by title or author, browse the shelves by popularity, and keep your favourites in your own library.</p>
+        <p>Every text comes from Project Gutenberg and every recording from LibriVox, so it is all free to read and listen to, forever. Books still under copyright, like Orwell's <cite>1984</cite>, link to a free loan on Open Library instead.</p>
+      </div>
+      <h3>The most-read classics this month</h3>
+      <ol class="catalogue-list"><!--catalogue--></ol>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>Texts from <a href="https://www.gutenberg.org/" rel="noopener">Project Gutenberg</a> · Recordings by <a href="https://librivox.org/" rel="noopener">LibriVox</a> volunteers · Catalogue by <a href="https://openlibrary.org/" rel="noopener">Open Library</a></p>
+    <p>All in the public domain. Read and listen free.</p>
+  </footer>
+  <script>
+    // Theme toggle (plain JS: the masthead isn't part of the React app).
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme')
+      function sync() {
+        var dark = root.dataset.theme === 'dark'
+        btn.setAttribute('aria-label', dark ? 'Switch to daylight mode' : 'Switch to candlelight (dark) mode')
+        btn.firstElementChild.textContent = dark ? '☀' : '☾'
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+        localStorage.setItem('theme', root.dataset.theme)
+        sync()
+      })
+      sync()
+    })()
+  </script>
+  <script>
+    // Hero gallery: paintings crossfade every 7s, each with its quote. Pausable (WCAG 2.2.2),
+    // pauses on hover/focus, never auto-plays for reduced-motion users.
+    (function () {
+      var imgs = [].slice.call(document.querySelectorAll('.hero .slides img'))
+      var quotes = document.querySelectorAll('.hero .quote')
+      var cap = document.querySelector('.hero-art > figcaption')
+      var dots = document.querySelector('.hero .dots')
+      var pauseBtn = document.querySelector('.hero-pause')
+      var art = document.querySelector('.hero-art')
+      var i = 0, timer = null, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false
+      imgs.forEach(function (img, n) {
+        var b = document.createElement('button')
+        b.type = 'button'
+        b.setAttribute('aria-label', 'Show painting ' + (n + 1) + ' of ' + imgs.length)
+        b.onclick = function () { show(n); restart() }
+        dots.appendChild(b)
+      })
+      function show(n) {
+        var img = imgs[n]
+        if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset }
+        imgs[i].classList.remove('on'); imgs[i].setAttribute('aria-hidden', 'true')
+        quotes[i].classList.remove('on'); quotes[i].setAttribute('aria-hidden', 'true')
+        dots.children[i].removeAttribute('aria-current')
+        i = n
+        img.classList.add('on'); img.removeAttribute('aria-hidden')
+        quotes[i].classList.add('on'); quotes[i].removeAttribute('aria-hidden')
+        dots.children[i].setAttribute('aria-current', 'true')
+        cap.innerHTML = img.dataset.caption
+      }
+      function restart() {
+        clearInterval(timer)
+        if (!paused && !hover) timer = setInterval(function () { show((i + 1) % imgs.length) }, 7000)
+      }
+      function syncPause() {
+        pauseBtn.textContent = paused ? '▶' : '❚❚'
+        pauseBtn.setAttribute('aria-label', paused ? 'Play the paintings' : 'Pause the paintings')
+      }
+      pauseBtn.onclick = function () { paused = !paused; syncPause(); restart() }
+      art.addEventListener('mouseenter', function () { hover = true; restart() })
+      art.addEventListener('mouseleave', function () { hover = false; restart() })
+      art.addEventListener('focusin', function () { hover = true; restart() })
+      art.addEventListener('focusout', function () { hover = false; restart() })
+      dots.children[0].setAttribute('aria-current', 'true')
+      syncPause()
+      // Fetch the other paintings only after the page has fully loaded, then start rotating.
+      addEventListener('load', function () {
+        setTimeout(function () {
+          imgs.forEach(function (img) { if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset } })
+          restart()
+        }, 1500)
+      })
+    })()
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
